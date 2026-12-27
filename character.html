@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Карточка персонажа</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eeeeee;
+        }
+
+        #card {
+            max-width: 380px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #b3443e;
+            color: white;
+            border-radius: 10px;
+        }
+
+        button, select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #dddddd;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        dialog {
+            border: none;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        #ok {
+            background: #eeeeee;
+        }
+    </style>
+</head>
+<body>
+    <div id="card">
+        <h2 id="hero">Громила</h2>
+
+        <button id="showStats">Характеристика</button>
+        <button id="showItems">Инвентарь</button>
+
+        <div id="stats">
+            <p>Сила: 15</p>
+            <p>Ловкость: 8</p>
+            <p>Интеллект: 3</p>
+        </div>
+
+        <ul id="items" class="hidden">
+            <li>Меч</li>
+            <li>Щит</li>
+            <li>Зелье</li>
+        </ul>
+
+        <p>Опыт: <span id="xp">0</span></p>
+        <button id="complete">Выполнить задание</button>
+        <button id="quest">Оповещение квеста</button>
+
+        <select id="theme" aria-label="Класс персонажа">
+            <option value="warrior">Воин</option>
+            <option value="mage">Маг</option>
+            <option value="rogue">Разбойник</option>
+        </select>
+    </div>
+
+    <dialog id="modal">
+        <p>Новый квест: Победи дракона!</p>
+        <button id="ok">ОК</button>
+    </dialog>
+
+    <script>
+        const stats = document.getElementById("stats");
+        const items = document.getElementById("items");
+
+        document.getElementById("showStats").onclick = function() {
+            stats.classList.remove("hidden");
+            items.classList.add("hidden");
+        };
+
+        document.getElementById("showItems").onclick = function() {
+            stats.classList.add("hidden");
+            items.classList.remove("hidden");
+        };
+
+        const card = document.getElementById("card");
+        const hero = document.getElementById("hero");
+        const theme = document.getElementById("theme");
+
+        theme.onchange = function() {
+            if (theme.value === "warrior") {
+                hero.textContent = "Громила";
+                card.style.backgroundColor = "#b3443e";
+            } else if (theme.value === "mage") {
+                hero.textContent = "Магистр";
+                card.style.backgroundColor = "#31749e";
+            } else {
+                hero.textContent = "Тень";
+                card.style.backgroundColor = "#427442";
+            }
+        };
+
+        let xp = 0;
+        document.getElementById("complete").onclick = function() {
+            xp += 10;
+            document.getElementById("xp").textContent = xp;
+        };
+
+        const modal = document.getElementById("modal");
+
+        document.getElementById("quest").onclick = function() {
+            modal.showModal();
+        };
+
+        document.getElementById("ok").onclick = function() {
+            modal.close();
+        };
+    </script>
+</body>
+</html>
